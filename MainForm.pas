@@ -55,6 +55,7 @@ type
 
 var
   frmMain: TfrmMain;
+  GlobalProjectPath: string = '';
 
 implementation
 
@@ -74,8 +75,18 @@ begin
   TrayIcon1.ShowIcon := True;
   TrayIcon1.Visible := True;
 
-  // Try to find project automatically from current directory
-  FProjectFile := FindXojoProject('');
+  // Try to find project automatically from current directory or GlobalProjectPath
+  if GlobalProjectPath <> '' then
+  begin
+    if DirectoryExists(GlobalProjectPath) then
+      FProjectFile := FindXojoProject(GlobalProjectPath)
+    else if FileExists(GlobalProjectPath) and (ExtractFileExt(GlobalProjectPath) = '.xojo_project') then
+      FProjectFile := GlobalProjectPath;
+  end;
+
+  if FProjectFile = '' then
+    FProjectFile := FindXojoProject('');
+
   if FProjectFile <> '' then
   begin
     FProjectPath := ExtractFilePath(FProjectFile);
@@ -165,6 +176,12 @@ begin
   end;
 
   UpdateSummary;
+
+  if lbFiles.Items.Count > 0 then
+  begin
+    lbFiles.ItemIndex := 0;
+    lbFilesSelectionChange(lbFiles, True);
+  end;
 end;
 
 procedure TfrmMain.ClearReport;

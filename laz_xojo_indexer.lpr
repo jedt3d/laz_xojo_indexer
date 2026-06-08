@@ -26,6 +26,7 @@ begin
   WriteLn('  index [PATH]              Build or rebuild all indexes');
   WriteLn('    --file PATH             Re-index only a single file (incremental)');
   WriteLn('  check [PATH]              Check if indexes are fresh (exit code: 0 = fresh, 1 = stale)');
+  WriteLn('  gui [PATH]                Launch directly in GUI Mode (shows report window)');
   WriteLn;
   WriteLn('If no commands are specified, the application launches in System Tray mode.');
 end;
@@ -81,7 +82,7 @@ begin
       Inc(I);
       if I <= ParamCount then ProjectPath := ParamStr(I);
     end
-    else if (Command = '') and ((Arg = 'setup') or (Arg = 'index') or (Arg = 'check')) then
+    else if (Command = '') and ((Arg = 'setup') or (Arg = 'index') or (Arg = 'check') or (Arg = 'gui')) then
     begin
       Command := Arg;
     end
@@ -146,6 +147,22 @@ begin
         WriteLn('Error: ' + Msg);
         Halt(1);
       end;
+    end
+    
+    else if Command = 'gui' then
+    begin
+      GlobalProjectPath := ProjectPath;
+      if IsConsoleAllocatedForUs then
+      begin
+        ShowWindow(GetConsoleWindow, SW_HIDE);
+      end;
+      Application.Scaled := True;
+      Application.Initialize;
+      Application.ShowMainForm := True;
+      Application.CreateForm(TfrmMain, frmMain);
+      frmMain.Show;
+      Application.Run;
+      Halt(0);
     end;
   end;
 
