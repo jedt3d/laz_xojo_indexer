@@ -1,0 +1,13 @@
+# Executables
+laz_xojo_indexer.exe
+*.exe
+
+# Lazarus/FPC build and backup directories
+lib/
+backup/
+*.compiled
+*.lps
+*.res
+
+# Local indexing data
+.xojo_index/

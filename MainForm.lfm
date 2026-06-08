@@ -1,0 +1,141 @@
+object frmMain: TfrmMain
+  Left = 320
+  Height = 500
+  Top = 200
+  Width = 750
+  Caption = 'Xojo Project Indexer'
+  ClientHeight = 500
+  ClientWidth = 750
+  OnCreate = FormCreate
+  Position = poScreenCenter
+  LCLVersion = '4.6'
+  object pnlTop: TPanel
+    Left = 0
+    Height = 45
+    Top = 0
+    Width = 750
+    Align = alTop
+    ClientHeight = 45
+    ClientWidth = 750
+    TabOrder = 0
+    object btnSelectProject: TButton
+      Left = 10
+      Height = 25
+      Top = 10
+      Width = 120
+      Caption = 'Select Project...'
+      OnClick = btnSelectProjectClick
+      TabOrder = 0
+    end
+    object btnReindex: TButton
+      Left = 140
+      Height = 25
+      Top = 10
+      Width = 100
+      Caption = 'Reindex Now'
+      OnClick = btnReindexClick
+      TabOrder = 1
+    end
+    object lblStats: TLabel
+      Left = 255
+      Height = 15
+      Top = 15
+      Width = 485
+      Align = alCustom
+      Caption = 'No Xojo project loaded.'
+      ParentColor = False
+    end
+  end
+  object pnlSummary: TPanel
+    Left = 0
+    Height = 30
+    Top = 470
+    Width = 750
+    Align = alBottom
+    ClientHeight = 30
+    ClientWidth = 750
+    TabOrder = 1
+    object lblSummary: TLabel
+      Left = 10
+      Height = 15
+      Top = 7
+      Width = 730
+      Align = alCustom
+      Caption = 'Summary: 0 Files'
+      ParentColor = False
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 425
+    Top = 45
+    Width = 280
+    Align = alLeft
+    ClientHeight = 425
+    ClientWidth = 280
+    TabOrder = 2
+    object lbFiles: TListBox
+      Left = 1
+      Height = 423
+      Top = 1
+      Width = 278
+      Align = alClient
+      ItemHeight = 0
+      OnClick = lbFilesSelectionChange
+      TabOrder = 0
+    end
+  end
+  object Splitter1: TSplitter
+    Left = 280
+    Height = 425
+    Top = 45
+    Width = 5
+  end
+  object pnlRight: TPanel
+    Left = 285
+    Height = 425
+    Top = 45
+    Width = 465
+    Align = alClient
+    ClientHeight = 425
+    ClientWidth = 465
+    TabOrder = 4
+    object tvDetails: TTreeView
+      Left = 1
+      Height = 423
+      Top = 1
+      Width = 463
+      Align = alClient
+      ReadOnly = True
+      TabOrder = 0
+    end
+  end
+  object TrayIcon1: TTrayIcon
+    OnDblClick = TrayIcon1DblClick
+    Left = 50
+    Top = 100
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 120
+    Top = 100
+    object miShowReport: TMenuItem
+      Caption = 'Show Index Report...'
+      OnClick = miShowReportClick
+    end
+    object miReindex: TMenuItem
+      Caption = 'Rebuild Index Now'
+      OnClick = miReindexClick
+    end
+    object miDivider: TMenuItem
+      Caption = '-'
+    end
+    object miAbout: TMenuItem
+      Caption = 'About...'
+      OnClick = miAboutClick
+    end
+    object miExit: TMenuItem
+      Caption = 'Exit'
+      OnClick = miExitClick
+    end
+  end
+end
